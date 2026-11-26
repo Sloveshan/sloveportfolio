@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sloveshan Dayalan – Front-End Web Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#e9eef3;--surface:#f7f9fb;--ink:#14213d;--muted:#52607a;--line:#c9d3df;--accent:#2f4bff;--accent-ink:#fff;--code:#14213d;--code-ink:#cfe0ff;--code-dim:#7f93b8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1626;--surface:#17203a;--ink:#e8eefc;--muted:#9aa8c7;--line:#2a3658;--accent:#7a8dff;--accent-ink:#0f1626;--code:#0a0f1c;--code-ink:#cfe0ff;--code-dim:#6f82a8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1626;--surface:#17203a;--ink:#e8eefc;--muted:#9aa8c7;--line:#2a3658;--accent:#7a8dff;--accent-ink:#0f1626;--code:#0a0f1c;--code-ink:#cfe0ff;--code-dim:#6f82a8;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;padding-top:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.logo{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;text-decoration:none;font-size:1.15rem}
+.links{display:flex;gap:4px;align-items:center;overflow-x:auto}
+.links a{text-decoration:none;font-size:.95rem;padding:6px 12px;border-radius:999px;color:var(--muted);transition:background .25s,color .25s;white-space:nowrap}
+.links a:hover{color:var(--ink)}
+.links a.on{background:var(--accent);color:var(--accent-ink)}
+.tg{border:1px solid var(--line);background:var(--surface);color:var(--ink);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1rem;flex:none;transition:transform .4s}
+.tg:hover{transform:rotate(180deg)}
+section{padding:96px 0 40px}
+.hero{padding-top:128px;min-height:100svh;display:flex;align-items:center}
+.hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.8rem,7vw,5.4rem);font-weight:800}
+.hero h1 span{display:block;color:var(--accent)}
+.role{margin-top:18px;color:var(--muted);font-size:1.15rem;max-width:34ch}
+.cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 22px;border-radius:12px;font-weight:700;text-decoration:none;border:2px solid var(--ink);transition:transform .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-3px)}
+.btn.p{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.win{background:var(--code);border-radius:14px;overflow:hidden;box-shadow:0 24px 60px -24px rgba(20,33,61,.55);transform:rotate(1.2deg);animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.bar{display:flex;gap:7px;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.08);align-items:center}
+.bar i{width:11px;height:11px;border-radius:50%;background:var(--code-dim);opacity:.6}
+.bar b{margin-left:10px;font:500 .78rem "DM Sans";color:var(--code-dim)}
+pre{padding:20px;font:500 .9rem/1.65 ui-monospace,Menlo,Consolas,monospace;color:var(--code-ink);min-height:196px;white-space:pre-wrap}
+.caret{display:inline-block;width:8px;height:1em;background:var(--code-ink);vertical-align:-2px;animation:bl 1s steps(2) infinite}
+.prev{background:var(--surface);color:var(--ink);padding:18px 20px;border-top:1px solid var(--line);min-height:112px}
+.prev .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.prev .chip{animation:pop .5s cubic-bezier(.2,.9,.3,1.4) both}
+.prev strong{font-family:"Bricolage Grotesque",sans-serif;font-size:1.2rem}
+.chip{display:inline-block;padding:5px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:.9rem}
+h2{font-size:clamp(2rem,4.5vw,3rem);font-weight:800;margin-bottom:28px}
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}
+.about p{max-width:62ch;color:var(--muted);font-size:1.08rem}
+.facts{border-left:3px solid var(--accent);padding-left:22px;display:grid;gap:14px;align-content:start}
+.facts div b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.5rem}
+.facts div span{color:var(--muted);font-size:.95rem}
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.card h3{font-size:1.2rem;margin-bottom:14px}
+.card .chips{display:flex;flex-wrap:wrap;gap:8px}
+.tl{position:relative;padding-left:30px;border-left:2px solid var(--line);display:grid;gap:36px}
+.job{position:relative}
+.job::before{content:"";position:absolute;left:-39px;top:8px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.job.now::before{background:var(--accent);animation:pulse 2s infinite}
+.job h3{font-size:1.45rem}
+.job .meta{color:var(--muted);margin:4px 0 12px;font-size:.98rem}
+.job ul{padding-left:20px;display:grid;gap:8px;max-width:70ch;color:var(--muted)}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.edu .card p{color:var(--muted);font-size:.95rem;margin-top:4px}
+.edu .card time{display:block;margin-top:12px;font-weight:700;color:var(--accent)}
+.lang{margin-top:28px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.contact{text-align:center;padding-bottom:80px}
+.contact h2{font-size:clamp(2.2rem,6vw,4rem)}
+.contact p{color:var(--muted);max-width:46ch;margin:0 auto 28px}
+.cta.c{justify-content:center}
+footer{border-top:1px solid var(--line);padding:22px 0 calc(22px + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:.9rem;text-align:center}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@keyframes rise{from{opacity:0;transform:translateY(40px) rotate(4deg)}to{opacity:1;transform:rotate(1.2deg)}}
+@keyframes bl{50%{opacity:0}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 60%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
+@media (max-width:820px){.hero .wrap,.about{grid-template-columns:1fr}.links a:not(.on){display:none}.links a.on{display:inline-block}.win{transform:none}@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1}}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+const {useState,useEffect,useRef}=React;
+const html=htm.bind(React.createElement);
+
+const NAV=[["about","About"],["skills","Skills"],["experience","Experience"],["education","Education"],["contact","Contact"]];
+const SKILLS=[
+ ["Front-end",["HTML","CSS","JavaScript","React JS","Bootstrap","WordPress"]],
+ ["Back-end",["PHP","MySQL"]],
+ ["CMS & eCommerce",["WordPress","WooCommerce","Custom themes","Custom plugins"]],
+ ["UI/UX & design",["Figma","Adobe XD","Photoshop","Canva"]],
+ ["Performance",["Page speed","Caching","Image compression","SEO best practices"]],
+ ["Also",["Flutter","Data entry","Video editing","Poster design","Excel / Word / PowerPoint"]]
+];
+const JOBS=[
+ {now:1,t:"Web Developer",c:"OXO Tech (Pvt) Ltd, Colombo",d:"Dec 2023 – present",b:[
+  "Design, build and maintain WordPress and PHP websites with a focus on security and performance.",
+  "Implement responsive layouts that work across devices.",
+  "Speed up sites through code minification, caching and image optimization.",
+  "Troubleshoot and debug functionality issues."]},
+ {t:"WordPress Developer",c:"MoodForCode Software Company, Sri Lanka",d:"Jan – Aug 2023",b:[
+  "Developed and maintained WordPress sites on cPanel/WHM, keeping them fast and secure.",
+  "Resolved server issues to reduce downtime and monitored server health.",
+  "Hand-coded custom WordPress themes and templates to match design specs.",
+  "Built WooCommerce features with JavaScript, PHP and MySQL.",
+  "Fixed cross-browser and mobile responsiveness issues."]},
+ {t:"Freelance Web Developer",c:"Upwork & Freelancer",d:"Since Jan 2021",b:[
+  "Converted PSD, UI/UX and image mockups into pixel-perfect, working HTML sites.",
+  "Tested across browsers to deliver a consistent experience for every visitor.",
+  "Added CSS and JavaScript animations and interactive features."]}
+];
+const EDU=[
+ ["BSc (Hons) Software Engineering","Awarding body: Cardiff Metropolitan University (UGC recognized)","Completed 30 May 2025"],
+ ["Higher Diploma in Software Engineering","Awarding body: Cardiff Metropolitan University (UGC recognized)","Mar 2021 – Nov 2022"],
+ ["OTHM Level 3 Foundation Diploma","ICBT Campus Colombo (UGC recognized)","Jan 2019 – Sep 2020"],
+ ["Cambridge GCE O/L","Lyceum International School, Wattala","Sep 2009 – Sep 2019"]
+];
+const CODE='function Hero() {\n  return (\n    <Developer\n      name="Sloveshan"\n      stack={["React", "PHP", "WordPress"]}\n      ready\n    />\n  );\n}';
+
+function useReveal(){
+  const r=useRef(null);
+  useEffect(()=>{
+    const el=r.current; if(!el) return;
+    const io=new IntersectionObserver(([e])=>{if(e.isIntersecting){el.classList.add("in");io.disconnect();}},{threshold:.15});
+    io.observe(el); return ()=>io.disconnect();
+  },[]);
+  return r;
+}
+function Rv({cls="",children,...p}){const r=useReveal();return html`<div ref=${r} className=${"rv "+cls} ...${p}>${children}</div>`;}
+
+function Typed(){
+  const [n,setN]=useState(0);
+  useEffect(()=>{
+    if(matchMedia("(prefers-reduced-motion:reduce)").matches){setN(CODE.length);return;}
+    const id=setTimeout(()=>{
+      const t=setInterval(()=>setN(v=>{if(v>=CODE.length){clearInterval(t);return v;}return v+1;}),34);
+    },900);
+    return ()=>clearTimeout(id);
+  },[]);
+  const done=n>=CODE.length;
+  return html`<div className="win" aria-label="Animated code preview">
+    <div className="bar"><i/><i/><i/><b>Hero.jsx</b></div>
+    <pre aria-hidden="true">${CODE.slice(0,n)}<span className="caret"></span></pre>
+    <div className="prev">${done?html`<div><strong>Sloveshan Dayalan</strong>
+      <div className="chips">${["React","PHP","WordPress"].map((s,i)=>html`<span key=${s} className="chip" style=${{animationDelay:i*140+"ms"}}>${s}</span>`)}
+      <span className="chip" style=${{animationDelay:"460ms",background:"var(--accent)",color:"var(--accent-ink)",borderColor:"var(--accent)"}}>Ready to ship</span></div></div>`
+      :html`<span style=${{color:"var(--muted)"}}>Preview renders when the component compiles…</span>`}</div>
+  </div>`;
+}
+
+function App(){
+  const [active,setActive]=useState("");
+  const [theme,setTheme]=useState(()=>{try{return localStorage.getItem("theme")||""}catch(e){return ""}});
+  useEffect(()=>{
+    if(theme) document.documentElement.setAttribute("data-theme",theme);
+    try{ if(theme) localStorage.setItem("theme",theme);}catch(e){}
+  },[theme]);
+  useEffect(()=>{
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setActive(e.target.id)}),{rootMargin:"-40% 0px -55% 0px"});
+    NAV.forEach(([id])=>{const el=document.getElementById(id);el&&io.observe(el)});
+    return ()=>io.disconnect();
+  },[]);
+  const dark=theme?theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+  return html`<div>
+    <nav><div className="wrap">
+      <a className="logo" href="#top">Sloveshan D.</a>
+      <div className="links">${NAV.map(([id,l])=>html`<a key=${id} href=${"#"+id} className=${active===id?"on":""}>${l}</a>`)}</div>
+      <button className="tg" aria-label="Toggle light and dark theme" onClick=${()=>setTheme(dark?"light":"dark")}>${dark?"☀":"☾"}</button>
+    </div></nav>
+
+    <header id="top" className="hero"><div className="wrap">
+      <div>
+        <h1>Sloveshan<span>Dayalan</span></h1>
+        <p className="role">Front-end web developer in Colombo, building fast, responsive websites with React, WordPress and PHP.</p>
+        <div className="cta">
+          <a className="btn p" href="#experience">See my experience</a>
+          <a className="btn" href="mailto:sloveshandayalan20@gmail.com">Email me</a>
+        </div>
+      </div>
+      <${Typed}/>
+    </div></header>
+
+    <section id="about"><div className="wrap about">
+      <${Rv}><h2>About</h2>
+        <p>I’m a front-end developer with a BSc (Hons) in Software Engineering and more than three years of experience building high-performance web applications. I turn UI/UX designs into responsive, reusable components, and I care about page speed and Core Web Vitals.</p>
+        <p style=${{marginTop:14}}>I work well with cross-functional teams to ship production-ready sites, and I’m comfortable across WordPress, WooCommerce and PHP back ends too.</p>
+      <//>
+      <${Rv} cls="facts">
+        <div><b>3+ years</b><span>Professional web development</span></div>
+        <div><b>BSc (Hons)</b><span>Software Engineering, Cardiff Met</span></div>
+        <div><b>3 languages</b><span>English, Tamil, Sinhala</span></div>
+      <//>
+    </div></section>
+
+    <section id="skills"><div className="wrap">
+      <h2>Skills</h2>
+      <div className="sk">${SKILLS.map(([t,items],i)=>html`<${Rv} key=${t} cls="card" style=${{transitionDelay:(i%3)*90+"ms"}}>
+        <h3>${t}</h3><div className="chips">${items.map(s=>html`<span key=${s} className="chip">${s}</span>`)}</div><//>`)}</div>
+    </div></section>
+
+    <section id="experience"><div className="wrap">
+      <h2>Experience</h2>
+      <div className="tl">${JOBS.map(j=>html`<${Rv} key=${j.t} cls=${"job"+(j.now?" now":"")}>
+        <h3>${j.t}</h3><div className="meta">${j.c} · ${j.d}</div>
+        <ul>${j.b.map(x=>html`<li key=${x}>${x}</li>`)}</ul><//>`)}</div>
+    </div></section>
+
+    <section id="education"><div className="wrap">
+      <h2>Education</h2>
+      <div className="edu">${EDU.map(([t,s,d],i)=>html`<${Rv} key=${t} cls="card" style=${{transitionDelay:(i%2)*90+"ms"}}>
+        <h3>${t}</h3><p>${s}</p><time>${d}</time><//>`)}</div>
+      <div className="lang"><b>Languages:</b>${[["English","fluent"],["Tamil","proficient"],["Sinhala","proficient"]].map(([l,v])=>html`<span key=${l} className="chip">${l} (${v})</span>`)}</div>
+    </div></section>
+
+    <section id="contact" className="contact"><div className="wrap">
+      <${Rv}><h2>Let’s build something fast.</h2>
+        <p>Have a project, a role or a design that needs turning into a working site? Send me a message.</p>
+        <div className="cta c">
+          <a className="btn p" href="mailto:sloveshandayalan20@gmail.com">sloveshandayalan20@gmail.com</a>
+          <a className="btn" href="https://lk.linkedin.com/in/sloveshan" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a className="btn" href="tel:+94779052559">+94 77 905 2559</a>
+        </div>
+      <//>
+    </div></section>
+    <footer>© 2026 Sloveshan Dayalan · Colombo, Sri Lanka</footer>
+  </div>`;
+}
+ReactDOM.createRoot(document.getElementById("root")).render(html`<${App}/>`);
+</script>
+</body>
+</html>
